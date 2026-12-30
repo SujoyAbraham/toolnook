@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/toolnook-brand.jpg",
+      "source": "/toolnook-image.jpg",
       "headers": [{ "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" }]
     }
   ]
