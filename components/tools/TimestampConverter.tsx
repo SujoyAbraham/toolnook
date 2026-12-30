@@ -57,8 +57,8 @@ export default function TimestampConverter() {
       {rows.length > 0 && (
         <dl className="divide-y divide-border rounded-lg border border-border bg-surface">
           {rows.map(([label, value], i) => (
-            <div key={i} className="flex items-center gap-3 px-3 py-2">
-              <dt className="w-36 shrink-0 text-xs text-muted">{label}</dt>
+            <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+              <dt className="w-full shrink-0 text-xs text-muted sm:w-36">{label}</dt>
               <dd className="min-w-0 flex-1 break-words font-mono text-sm text-primary">{value}</dd>
               <CopyButton value={value} label="Copy" />
             </div>
