@@ -17,6 +17,7 @@ type Props = {
   source: ModelsSource;
   updatedAt: number;
   loading?: boolean;
+  onRetry?: () => void;
   className?: string;
 };
 
@@ -24,7 +25,7 @@ type Props = {
  * Non-blocking status chip showing whether model data is live or fallback and
  * when it was last refreshed. Never prevents the tool from being used.
  */
-export function DataFreshnessBadge({ source, updatedAt, loading, className }: Props) {
+export function DataFreshnessBadge({ source, updatedAt, loading, onRetry, className }: Props) {
   if (loading) {
     return (
       <span
@@ -39,21 +40,37 @@ export function DataFreshnessBadge({ source, updatedAt, loading, className }: Pr
     );
   }
 
-  const live = source === "live";
+  if (source === "live") {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success/10 px-2.5 py-1 text-xs text-success",
+          className,
+        )}
+        title="Fetched from OpenRouter"
+      >
+        <Radio size={12} />
+        Live data
+        <span className="opacity-70">· updated {relativeTime(updatedAt)}</span>
+      </span>
+    );
+  }
+
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs",
-        live
-          ? "border-success/40 bg-success/10 text-success"
-          : "border-warning/40 bg-warning/10 text-warning",
+        "inline-flex flex-wrap items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-xs text-warning",
         className,
       )}
-      title={live ? "Fetched from OpenRouter" : "Using built-in fallback model list"}
+      title="OpenRouter could not be reached"
     >
-      {live ? <Radio size={12} /> : <WifiOff size={12} />}
-      {live ? "Live data" : "Fallback data"}
-      <span className="opacity-70">· updated {relativeTime(updatedAt)}</span>
+      <WifiOff size={12} />
+      Built-in list, may be outdated
+      {onRetry && (
+        <button type="button" onClick={onRetry} className="font-bold underline">
+          Retry
+        </button>
+      )}
     </span>
   );
 }

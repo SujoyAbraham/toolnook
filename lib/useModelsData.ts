@@ -112,7 +112,8 @@ function readCache(): Loaded | null {
     const parsed = JSON.parse(raw) as Loaded;
     if (!parsed.updatedAt || Date.now() - parsed.updatedAt > ONE_HOUR) return null;
     if (!Array.isArray(parsed.models) || parsed.models.length < MIN_MODELS) return null;
-    return parsed;
+    // Ignore a fallback list saved by an earlier version.
+    return parsed.source === "live" ? parsed : null;
   } catch {
     return null;
   }
@@ -151,36 +152,43 @@ async function loadModels(): Promise<Loaded> {
       source: "fallback",
       updatedAt: Date.now(),
     };
-    writeCache(result);
+    // Not cached, so the next visit or retry asks OpenRouter again.
     return result;
   }
 }
 
-// Module-scoped promise so the fetch runs at most once per session, even if
-// several components mount the hook.
+// Module-scoped promise so components mounting together share one request.
+// A failed request is forgotten so that it can be tried again.
 let inflight: Promise<Loaded> | null = null;
 function getModels(): Promise<Loaded> {
-  if (!inflight) inflight = loadModels();
+  if (!inflight) {
+    inflight = loadModels().then((loaded) => {
+      if (loaded.source === "fallback") inflight = null;
+      return loaded;
+    });
+  }
   return inflight;
 }
 
-export function useModelsData(): ModelsState {
+export function useModelsData(): ModelsState & { retry: () => void } {
   const [state, setState] = useState<ModelsState>(() => ({
     models: FALLBACK_MODELS,
     source: "fallback",
     updatedAt: Date.now(),
     loading: true,
   }));
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
+    setState((s) => ({ ...s, loading: true }));
     getModels().then((loaded) => {
       if (active) setState({ ...loaded, loading: false });
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
-  return state;
+  return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
