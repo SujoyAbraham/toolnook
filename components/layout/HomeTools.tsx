@@ -57,7 +57,7 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
         <div className="relative max-w-2xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-elevated px-3 py-1 text-xs font-medium text-muted">
             <Sparkles size={13} className="text-accent" />
-            {newCount} new AI &amp; LLM tools
+            {newCount} new tools
           </span>
           <h1 className="font-display mt-5 text-4xl font-bold text-primary sm:text-5xl">
             A quiet workspace of professional tools.

@@ -122,6 +122,16 @@ export const tools: Tool[] = [
     keywords: ["json", "xml", "format", "pretty", "minify", "beautify", "api"],
   },
 
+  {
+    slug: "sql-formatter",
+    name: "SQL Formatter",
+    description: "Format SQL queries for PostgreSQL, MySQL, SQLite and more.",
+    category: "developer",
+    icon: "Database",
+    keywords: ["sql", "format", "query", "beautify", "postgres", "mysql"],
+    isNew: true,
+  },
+
   // ── Documents ──────────────────────────────────────────────
   {
     slug: "pdf-merge",
@@ -213,6 +223,25 @@ export const tools: Tool[] = [
     category: "conversion",
     icon: "Hash",
     keywords: ["number", "base", "binary", "hex", "octal", "decimal"],
+  },
+
+  {
+    slug: "qr-generator",
+    name: "QR Code Generator",
+    description: "Turn text or links into QR codes and download PNG or SVG.",
+    category: "conversion",
+    icon: "QrCode",
+    keywords: ["qr", "qr code", "barcode", "link", "svg", "png"],
+    isNew: true,
+  },
+  {
+    slug: "timestamp-converter",
+    name: "Timestamp Converter",
+    description: "Convert Unix timestamps and dates across time zones.",
+    category: "conversion",
+    icon: "CalendarClock",
+    keywords: ["timestamp", "unix", "epoch", "date", "time zone", "iso 8601"],
+    isNew: true,
   },
 
   // ── Security ───────────────────────────────────────────────
