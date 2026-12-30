@@ -20,7 +20,7 @@ function perRequestCost(m: AIModel, inputTokens: number, outputTokens: number): 
 }
 
 export default function AiCostEstimator() {
-  const { models, source, updatedAt, loading } = useModelsData();
+  const { models, source, updatedAt, loading, retry } = useModelsData();
   const [modelId, setModelId] = useState("openai/gpt-4o");
   const [inputTokens, setInputTokens] = useState(1000);
   const [outputTokens, setOutputTokens] = useState(500);
@@ -54,9 +54,9 @@ export default function AiCostEstimator() {
 
   return (
     <div className="space-y-4">
-      <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} />
+      <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} onRetry={retry} />
 
-      <CaveatBadge>
+      <CaveatBadge tone="info">
         This tool fetches the public model price list from OpenRouter to stay current.
         Nothing you type or select is ever sent — only a read-only catalogue is loaded.
       </CaveatBadge>

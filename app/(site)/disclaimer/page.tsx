@@ -24,12 +24,12 @@ export default function DisclaimerPage() {
             1. Free and without obligation
           </h2>
           <p className="text-muted">
-            ToolNook is offered free of charge, as a convenience, and with no obligation
-            of any kind. Using the site creates no contract, account, subscription, or
-            commitment between you and ToolNook. You are under no obligation to use the
-            tools, and ToolNook is under no obligation to provide, maintain, update, or
-            continue to offer them. Any tool may be changed, paused, or removed at any
-            time without notice.
+            ToolNook is free to use. Using it does not create an account, subscription,
+            payment obligation or professional relationship between you and ToolNook. You
+            are not required to use the tools, and ToolNook is not required to provide,
+            maintain, update or keep offering them. Any tool may be changed, paused or
+            removed at any time without notice. This notice applies whenever you use the
+            site.
           </p>
         </section>
 
@@ -90,13 +90,24 @@ export default function DisclaimerPage() {
             estimator) load a public, read-only pricing catalogue from a third-party
             provider (OpenRouter) so the figures stay current. This request contains{" "}
             <strong className="text-primary">none</strong> of your input — only the public
-            model list is fetched. Aside from this, no information you enter leaves your
-            browser.
+            model list is fetched. As with any web request, OpenRouter receives your IP
+            address. Apart from the contact form described below, nothing you enter leaves
+            your browser.
           </p>
           <p className="mt-3 text-muted">
             To remember your settings, the site keeps your theme and sidebar choice in your
             browser&apos;s local storage, and the pricing catalogue in session storage until
             the tab is closed. None of these contain anything you enter into a tool.
+          </p>
+          <p className="mt-3 text-muted">
+            Our hosting provider (Vercel) may keep standard server logs, such as your IP
+            address, the pages requested and the time of each request.
+          </p>
+          <p className="mt-3 text-muted">
+            If you use the <a href="/contact" className="underline">contact form</a>, your
+            message, and your name and email address if you give them, are sent to our
+            server and delivered to us by email through Google&apos;s Gmail service. We use
+            them only to read and answer your message.
           </p>
         </section>
 
@@ -132,9 +143,9 @@ export default function DisclaimerPage() {
             8. Changes to this notice
           </h2>
           <p className="text-muted">
-            We may update this disclaimer from time to time. Continued use of the site
-            after a change constitutes acceptance of the revised notice. The
-            &ldquo;last updated&rdquo; date above reflects the most recent revision.
+            We may update this notice from time to time. The &ldquo;last updated&rdquo;
+            date above shows the latest revision. By continuing to use the site after a
+            change, you accept the revised notice.
           </p>
         </section>
 

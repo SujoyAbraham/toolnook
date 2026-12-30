@@ -24,7 +24,7 @@ function ctx(n: number): string {
 }
 
 export default function ModelComparator() {
-  const { models, source, updatedAt, loading } = useModelsData();
+  const { models, source, updatedAt, loading, retry } = useModelsData();
   const [provider, setProvider] = useState("all");
   const [capability, setCapability] = useState<"any" | "vision" | "tools">("any");
   const [sortKey, setSortKey] = useState<SortKey>("input");
@@ -56,11 +56,11 @@ export default function ModelComparator() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} />
+        <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} onRetry={retry} />
         <span className="text-xs text-muted">{rows.length} models</span>
       </div>
 
-      <CaveatBadge>
+      <CaveatBadge tone="info">
         This tool fetches the public model price list from OpenRouter to stay current.
         Nothing you type or select is ever sent — only a read-only catalogue is loaded.
       </CaveatBadge>

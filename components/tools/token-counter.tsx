@@ -24,7 +24,7 @@ function barColor(ratio: number): string {
 }
 
 export default function TokenCounter() {
-  const { models, source, updatedAt, loading } = useModelsData();
+  const { models, source, updatedAt, loading, retry } = useModelsData();
   const [text, setText] = useState("");
   const [modelId, setModelId] = useState("openai/gpt-4o");
   const [compareAll, setCompareAll] = useState(false);
@@ -58,7 +58,7 @@ export default function TokenCounter() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} />
+        <DataFreshnessBadge source={source} updatedAt={updatedAt} loading={loading} onRetry={retry} />
       </div>
 
       <CaveatBadge>
