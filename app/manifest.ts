@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ToolNook — A quiet workspace of professional tools",
+    name: "ToolNook — Everyday Tools for Work, Code & Life",
     short_name: "ToolNook",
     description:
-      "Focused browser-native tools for developers and writers. Everything runs client-side — your data never leaves the tab.",
+    "Online tools for developers, documents, AI, images, finance and everyday productivity. No sign-up required.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

@@ -28,7 +28,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="fixed inset-x-0 bottom-0 z-30 flex h-10 items-center justify-between gap-4 border-t-2 border-line bg-base/90 px-5 text-xs text-muted backdrop-blur">
         <p className="truncate">
           <span className="font-medium text-primary">ToolNook</span>
-          <span className="hidden sm:inline"> · Everything runs in your browser · We never see your data</span>
+          <span className="hidden sm:inline"> · Built for curious minds and busy people.</span>
         </p>
         <nav className="flex shrink-0 items-center gap-0.5" aria-label="Social and admin">
           <a
