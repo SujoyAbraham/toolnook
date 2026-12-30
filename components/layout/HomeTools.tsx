@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { categories, getCategory, getToolsByCategory, tools as allTools, type Tool } from "@/lib/tools-registry";
 import { useEffectiveHidden } from "@/lib/visibility-client";
 import { categoryStyle } from "@/lib/category-style";
-import { OPEN_SEARCH_EVENT } from "@/components/layout/Topbar";
+import { HeroSearch } from "@/components/layout/HeroSearch";
 import { Icon } from "@/components/ui/Icon";
 import { CategoryBar } from "@/components/layout/CategoryBar";
 
@@ -58,14 +57,7 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
             {visible.length} free tools · No sign-up ·{" "}
             <Link href="/contact" className="text-accent underline">Say hello</Link>
           </p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}
-            className="pop flex items-center gap-3 rounded-2xl bg-surface px-5 py-4 text-left text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <Search size={18} />
-            Search tools, e.g. “merge pdf”
-          </button>
+          <HeroSearch tools={visible} />
         </div>
       </section>
 
