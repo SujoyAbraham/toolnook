@@ -101,7 +101,10 @@ export function Topbar({ hidden }: { hidden: string[] }) {
           className="flex w-full items-center gap-2 rounded-full border-2 border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Search size={15} />
-          <span className="flex-1 truncate text-left">Search<span className="hidden sm:inline"> tools</span></span>
+          <span className="flex-1 truncate text-left">
+            <span className="sm:hidden">Search</span>
+            <span className="hidden sm:inline">What are we solving today?</span>
+          </span>
           <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] sm:inline">⌘K</kbd>
         </button>
 
@@ -120,7 +123,7 @@ export function Topbar({ hidden }: { hidden: string[] }) {
                 }}
                 onKeyDown={onInputKeyDown}
                 aria-label="Search tools"
-                placeholder={`Search ${visible.length} tools`}
+                placeholder="What are we solving today?"
                 className="h-11 flex-1 bg-transparent text-sm text-primary outline-none placeholder:text-muted"
               />
             </div>
