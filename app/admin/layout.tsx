@@ -22,7 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             href="/"
             className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-primary transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="h-2 w-2 rounded-[3px] bg-accent" aria-hidden />
+            <span className="h-2 w-2 rounded-[3px] bg-ink" aria-hidden />
             ToolNook
           </Link>
           <div className="flex items-center gap-3">
