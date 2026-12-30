@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "ToolNook",
-    images: [{ url: "/toolnook-image.png", width: 1200, height: 630, alt: "ToolNook: A little nook. A lot of power." }],
+    images: [{ url: "/toolnook-brand.jpg", width: 1200, height: 630, alt: "ToolNook: A little nook. A lot of power." }],
   },
-  twitter: { card: "summary_large_image", images: ["/toolnook-image.png"] },
+  twitter: { card: "summary_large_image", images: ["/toolnook-brand.jpg"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
