@@ -5,6 +5,7 @@ import { ChevronRight, Lock } from "lucide-react";
 import { getCategory, getTool, visibleTools } from "@/lib/tools-registry";
 import { getHiddenTools } from "@/lib/visibility";
 import { Icon } from "@/components/ui/Icon";
+import { categoryStyle } from "@/lib/category-style";
 import { ToolLoader } from "@/components/tools/ToolLoader";
 
 export const dynamic = "force-static";
@@ -54,11 +55,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <header className="mb-5 flex items-start gap-4">
-        <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-elevated text-accent">
+        <span className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-line"
+          style={categoryStyle(tool.category)}>
           <Icon name={tool.icon} size={20} strokeWidth={1.75} />
         </span>
         <div>
-          <h1 className="font-display text-2xl font-semibold text-primary">{tool.name}</h1>
+          <h1 className="font-display text-3xl font-bold text-primary">{tool.name}</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">{tool.description}</p>
         </div>
       </header>
@@ -68,7 +70,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         Runs entirely in your browser — your data never leaves this tab
       </div>
 
-      <ToolLoader slug={tool.slug} />
+      <div className="pop rounded-2xl bg-surface p-4 sm:p-6">
+        <ToolLoader slug={tool.slug} />
+      </div>
     </div>
   );
 }
