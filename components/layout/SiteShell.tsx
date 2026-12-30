@@ -3,6 +3,7 @@ import { Github, Linkedin, Lock } from "lucide-react";
 import { getHiddenTools } from "@/lib/visibility";
 import { Topbar } from "@/components/layout/Topbar";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { BackToTop } from "@/components/layout/BackToTop";
 
 // Update these with your own profile URLs.
 const GITHUB_URL = "https://github.com/SujoyAbraham";
@@ -20,6 +21,8 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
           <main className="flex-1 pb-12">{children}</main>
         </div>
       </div>
+
+      <BackToTop />
 
       {/* Always-visible compact footer bar, pinned to the bottom of the viewport. */}
       <footer className="fixed inset-x-0 bottom-0 z-30 flex h-10 items-center justify-between gap-4 border-t-2 border-line bg-base/90 px-5 text-xs text-muted backdrop-blur">
