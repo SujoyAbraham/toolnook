@@ -40,7 +40,7 @@ export function CategoryBar({ items }: { items: { id: string; label: string }[] 
     <nav
       ref={navRef}
       aria-label="Categories"
-      className="sticky top-14 z-20 -mx-6 mt-7 flex gap-2.5 overflow-x-auto bg-base px-6 py-3 lg:flex-wrap"
+      className="sticky top-14 z-20 -mx-6 mt-7 flex gap-2.5 overflow-x-auto bg-base px-6 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap"
     >
       {items.map(({ id, label }) => (
         <a

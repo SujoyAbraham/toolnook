@@ -21,11 +21,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.toolnook.app"),
   title: {
-    default: "ToolNook — A little nook. A lot of power.",
+    default: "ToolNook — Everyday Tools for Work, Code & Life",
     template: "%s — ToolNook",
   },
   description:
-    "Focused browser-native tools for developers and writers. Everything runs client-side — your data never leaves the tab.",
+    "Online tools for developers, documents, AI, images, finance and everyday productivity. No sign-up required.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

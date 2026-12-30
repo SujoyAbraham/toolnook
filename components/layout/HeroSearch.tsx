@@ -43,7 +43,7 @@ export function HeroSearch({ tools }: { tools: Tool[] }) {
           aria-activedescendant={open && results[index] ? `hero-${results[index].slug}` : undefined}
           spellCheck={false}
           autoComplete="off"
-          placeholder="Search tools, e.g. “merge pdf”"
+          placeholder="What are we solving today?"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
