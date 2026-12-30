@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import nodemailer from "nodemailer";
 
 const KINDS = { bug: "Something broke", idea: "Tool idea", hello: "Just saying hi" } as const;
 
@@ -34,6 +35,7 @@ export async function POST(req: NextRequest) {
   if (clean(body.website, 100)) return reply(200);
 
   const message = clean(body.message, 2000);
+  const name = clean(body.name, 80).replace(/[\r\n]+/g, " ");
   const email = clean(body.email, 120);
   const kind = KINDS[body.kind as keyof typeof KINDS] ?? KINDS.hello;
   if (message.length < 3) return reply(400, "invalid");
@@ -41,7 +43,29 @@ export async function POST(req: NextRequest) {
 
   if (tooMany(req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown")) return reply(429, "slow down");
 
-  // Delivery is not wired up yet, so say so rather than dropping the message.
-  console.warn(`[contact] no delivery method; ${kind} message not sent`);
-  return reply(503, "not configured");
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) return reply(503, "not configured");
+
+  try {
+    const transport = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user, pass },
+      connectionTimeout: 8000,
+      socketTimeout: 8000,
+    });
+    await transport.sendMail({
+      from: { name: "ToolNook contact form", address: user },
+      to: process.env.CONTACT_TO_EMAIL || user,
+      // Lets "Reply" in the inbox answer the visitor.
+      ...(email ? { replyTo: email } : {}),
+      subject: `ToolNook: ${kind}${name ? ` from ${name}` : ""}`,
+      text: `${message}\n\nName: ${name || "not given"}\nEmail: ${email || "not given"}`,
+    });
+  } catch (e) {
+    // Log the error code only: the message itself may hold personal details.
+    console.error("[contact] send failed:", (e as { code?: string }).code ?? "unknown");
+    return reply(502, "send failed");
+  }
+  return reply(200);
 }

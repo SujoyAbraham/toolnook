@@ -106,7 +106,8 @@ export default function DisclaimerPage() {
           <p className="mt-3 text-muted">
             If you use the <a href="/contact" className="underline">contact form</a>, your
             message, and your name and email address if you give them, are sent to our
-            server. We use them only to read and answer your message.
+            server and delivered to us by email through Google&apos;s Gmail service. We use
+            them only to read and answer your message.
           </p>
         </section>
 
