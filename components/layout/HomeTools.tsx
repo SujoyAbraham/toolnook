@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { categories, getCategory, getToolsByCategory, tools as allTools, type Tool } from "@/lib/tools-registry";
 import { useEffectiveHidden } from "@/lib/visibility-client";
 import { categoryStyle } from "@/lib/category-style";
@@ -43,18 +44,25 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 sm:py-14">
       <section className="flex flex-col gap-8 lg:flex-row lg:items-end">
-        <h1 className="font-display flex-1 text-5xl font-bold leading-[1.02] text-primary sm:text-7xl">
-          Small jobs,
-          <br />
-          done right here.
-        </h1>
+        <div className="flex-1">
+          <h1 className="font-display text-5xl font-bold leading-[1.02] text-primary sm:text-7xl">
+            A little nook.
+            <br />
+            A lot of power.
+          </h1>
+          <p className="mt-5 flex flex-wrap items-center gap-2 text-base font-semibold text-primary">
+            <Lock size={18} className="text-success" aria-hidden />
+            Your data stays yours
+            <span className="font-medium text-muted">· No sign-ups · No uploads</span>
+          </p>
+        </div>
         <div className="flex flex-col gap-4 lg:w-[26rem]">
           <p className="text-lg leading-relaxed text-primary">
             Hi 👋 I built this because I was tired of uploading private files to random websites.
             So here, nothing you drop in goes anywhere.
           </p>
           <p className="text-sm font-semibold text-muted">
-            {visible.length} free tools · No sign-up ·{" "}
+            {visible.length} free tools ·{" "}
             <Link href="/contact" className="text-accent underline">Say hello</Link>
           </p>
           <HeroSearch tools={visible} />

@@ -21,7 +21,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.toolnook.app"),
   title: {
-    default: "ToolNook — A quiet workspace of professional tools",
+    default: "ToolNook — A little nook. A lot of power.",
     template: "%s — ToolNook",
   },
   description:
