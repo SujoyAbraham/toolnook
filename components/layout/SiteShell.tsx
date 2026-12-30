@@ -52,6 +52,12 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
             <Linkedin size={15} />
           </a>
           <Link
+            href="/disclaimer"
+            className="rounded-md px-2 py-1 transition-colors hover:bg-elevated hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Disclaimer
+          </Link>
+          <Link
             href="/admin"
             title="Admin"
             className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors hover:bg-elevated hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
