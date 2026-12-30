@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 const SITE_URL = "https://www.toolnook.app";
 
 // AI training and scraping crawlers. AI search agents (OAI-SearchBot,
-// ChatGPT-User, PerplexityBot) are deliberately allowed so they can cite us.
+// ChatGPT-User, PerplexityBot) and GPTBot are deliberately allowed so they can cite us.
 const AI_CRAWLERS = [
-  "GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai",
+  "ClaudeBot", "Claude-Web", "anthropic-ai",
   "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "Amazonbot",
   "meta-externalagent", "FacebookBot", "Diffbot", "cohere-ai",
   "Omgilibot", "ImagesiftBot", "Timpibot",
