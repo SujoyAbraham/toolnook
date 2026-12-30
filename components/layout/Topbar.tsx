@@ -3,15 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Fuse from "fuse.js";
 import { Search } from "lucide-react";
 import { tools as allTools, type Tool } from "@/lib/tools-registry";
+import { useToolSearch } from "@/lib/useToolSearch";
 import { useEffectiveHidden } from "@/lib/visibility-client";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
-
-/** Lets other parts of the page open the search palette. */
-export const OPEN_SEARCH_EVENT = "toolnook:open-search";
 
 export function Topbar({ hidden }: { hidden: string[] }) {
   const router = useRouter();
@@ -27,25 +24,7 @@ export function Topbar({ hidden }: { hidden: string[] }) {
     return allTools.filter((t) => !hiddenSet.has(t.slug));
   }, [effectiveHidden]);
 
-  const fuse = useMemo(
-    () =>
-      new Fuse(visible, {
-        keys: [
-          { name: "name", weight: 0.5 },
-          { name: "keywords", weight: 0.3 },
-          { name: "description", weight: 0.2 },
-        ],
-        threshold: 0.4,
-        ignoreLocation: true,
-      }),
-    [visible],
-  );
-
-  const results: Tool[] = useMemo(() => {
-    const q = query.trim();
-    if (!q) return visible.slice(0, 8);
-    return fuse.search(q).map((r) => r.item).slice(0, 8);
-  }, [query, fuse, visible]);
+  const results = useToolSearch(visible, query);
 
   const openSearch = useCallback(() => {
     setOpen(true);
@@ -69,11 +48,7 @@ export function Topbar({ hidden }: { hidden: string[] }) {
       }
     }
     window.addEventListener("keydown", onKey);
-    window.addEventListener(OPEN_SEARCH_EVENT, openSearch);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener(OPEN_SEARCH_EVENT, openSearch);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [openSearch, closeSearch]);
 
   useEffect(() => {

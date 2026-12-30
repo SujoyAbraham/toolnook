@@ -107,7 +107,9 @@ export default function DisclaimerPage() {
             If you use the <a href="/contact" className="underline">contact form</a>, your
             message, and your name and email address if you give them, are sent to our
             server and delivered to us by email through Google&apos;s Gmail service. We use
-            them only to read and answer your message.
+            them only to read and answer your message. To block spam, your browser solves a
+            small puzzle before the message is sent. This check is run by the site itself,
+            with no third-party captcha service and no cookies.
           </p>
         </section>
 
