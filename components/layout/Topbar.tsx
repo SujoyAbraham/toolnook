@@ -10,6 +10,9 @@ import { useEffectiveHidden } from "@/lib/visibility-client";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 
+/** Lets other parts of the page open the search palette. */
+export const OPEN_SEARCH_EVENT = "toolnook:open-search";
+
 export function Topbar({ hidden }: { hidden: string[] }) {
   const router = useRouter();
   const effectiveHidden = useEffectiveHidden(hidden);
@@ -66,7 +69,11 @@ export function Topbar({ hidden }: { hidden: string[] }) {
       }
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH_EVENT, openSearch);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_SEARCH_EVENT, openSearch);
+    };
   }, [openSearch, closeSearch]);
 
   useEffect(() => {
@@ -97,13 +104,13 @@ export function Topbar({ hidden }: { hidden: string[] }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-border bg-base/85 px-5 backdrop-blur">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b-2 border-line bg-base/90 px-5 backdrop-blur">
       <Link
         href="/"
         className="font-display flex items-center gap-2 text-[16px] font-bold text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <span
-          className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-[#6366f1] to-[#4338ca] text-[10px] font-bold tracking-tight text-white"
+          className="flex h-6 w-6 items-center justify-center rounded-md bg-ink text-[10px] font-bold tracking-tight text-ink-contrast"
           aria-hidden
         >
           TN
@@ -116,19 +123,21 @@ export function Topbar({ hidden }: { hidden: string[] }) {
           type="button"
           onClick={openSearch}
           aria-label="Search tools"
-          className="flex w-full items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex w-full items-center gap-2 rounded-full border-2 border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Search size={15} />
-          <span className="flex-1 text-left">Search tools</span>
+          <span className="flex-1 truncate text-left">Search<span className="hidden sm:inline"> tools</span></span>
           <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[10px] sm:inline">⌘K</kbd>
         </button>
 
         {open && (
-          <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
+          <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden pop rounded-2xl bg-surface">
             <div className="flex items-center gap-2 border-b border-border px-3">
               <Search size={15} className="text-muted" />
               <input
                 ref={inputRef}
+                spellCheck={false}
+                autoComplete="off"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);

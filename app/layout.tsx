@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { themeInitScript } from "@/components/layout/ThemeToggle";
 
-// Body text — Inter is the de-facto professional UI typeface.
-const sans = Inter({
-  variable: "--font-sans-src",
-  subsets: ["latin"],
-  display: "swap",
-  fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
-});
-// Headings / wordmark — gives the UI a distinct, modern character.
-const display = Plus_Jakarta_Sans({
-  variable: "--font-display-src",
+// One family for body and headings; the variables are assigned in globals.css.
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
@@ -41,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={`${sans.variable} ${display.variable} ${mono.variable} antialiased`}>
+      <body className={`${grotesk.variable} ${mono.variable} antialiased`}>
         {children}
       </body>
     </html>

@@ -58,4 +58,7 @@ export const toolImports: Record<string, ToolImporter> = {
   "text-similarity": () => import("@/components/tools/tfidf-similarity"),
   "ai-rules-generator": () => import("@/components/tools/ai-rules-generator"),
   "prompt-diff": () => import("@/components/tools/prompt-diff"),
+  "qr-generator": () => import("@/components/tools/QrGenerator"),
+  "sql-formatter": () => import("@/components/tools/SqlFormatter"),
+  "timestamp-converter": () => import("@/components/tools/TimestampConverter"),
 };

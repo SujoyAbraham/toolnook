@@ -75,6 +75,11 @@ export default function PasswordStrengthAnalyzer() {
         <div className="relative">
           <input
             id="psa-input"
+            spellCheck={false}
+            autoComplete="off"
+            // Ask password managers to leave this field alone.
+            data-1p-ignore
+            data-lpignore="true"
             type={show ? "text" : "password"}
             aria-label="Password to analyze"
             value={pw}

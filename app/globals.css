@@ -6,6 +6,7 @@
   --color-surface: var(--bg-surface);
   --color-elevated: var(--bg-elevated);
   --color-border: var(--border);
+  --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-ink: var(--ink);
@@ -19,9 +20,9 @@
   /* The fallback lives INSIDE var() so that if the web font fails to load,
      the family resolves to a system sans — never an invalid value that the
      browser would silently replace with serif (Times). */
-  --font-sans: var(--font-sans-src, ui-sans-serif), system-ui, "Segoe UI",
+  --font-sans: var(--font-grotesk, ui-sans-serif), system-ui, "Segoe UI",
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-display-src, ui-sans-serif), system-ui, "Segoe UI",
+  --font-display: var(--font-grotesk, ui-sans-serif), system-ui, "Segoe UI",
     "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-mono-src, ui-monospace), "SFMono-Regular", Menlo,
     Consolas, monospace;
@@ -29,51 +30,52 @@
 
 /* ── Light theme (default) ──────────────────────────────────────── */
 :root {
-  --bg-base: #fbfbfa;
+  --bg-base: #fbf6ec;
   --bg-surface: #ffffff;
-  --bg-elevated: #f5f4f2;
-  --border: #e7e6e1;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --ink: #1b1b19;
+  --bg-elevated: #f3ecdd;
+  --border: #ded5c3;
+  --accent: #4338ca;
+  --accent-hover: #352ba8;
+  --ink: #1f1b16;
   --ink-contrast: #ffffff;
-  --text-primary: #1b1b19;
-  --text-muted: #6b6a64;
+  --text-primary: #1f1b16;
+  --text-muted: #5a5248;
   --success: #15803d;
   --error: #b91c1c;
   --warning: #b45309;
+  --line: #1f1b16;
 }
 
 /* ── Dark theme (toggle) ────────────────────────────────────────── */
 .dark {
-  --bg-base: #161614;
-  --bg-surface: #1c1c1a;
-  --bg-elevated: #232320;
-  --border: #2d2d29;
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --ink: #f2f1ec;
-  --ink-contrast: #161614;
-  --text-primary: #f2f1ec;
-  --text-muted: #a2a199;
+  --bg-base: #17140f;
+  --bg-surface: #211d17;
+  --bg-elevated: #2c271f;
+  --border: #3b352a;
+  --accent: #a5b4fc;
+  --accent-hover: #c7d2fe;
+  --ink: #fbf6ec;
+  --ink-contrast: #17140f;
+  --text-primary: #fbf6ec;
+  --text-muted: #b5ac9b;
   --success: #4ade80;
   --error: #f87171;
   --warning: #fbbf24;
+  --line: #8a806d;
 }
 
 html,
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
+  font-family: var(--font-grotesk, ui-sans-serif), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 /* Headings and the wordmark use the display family for a distinct feel. */
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--font-grotesk, ui-sans-serif), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -81,11 +83,14 @@ code,
 pre,
 kbd,
 samp {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono-src, ui-monospace), Menlo, monospace;
 }
 
-* {
-  border-color: var(--border);
+/* In the base layer so that border-color utilities can override it. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 html {
@@ -117,4 +122,25 @@ mark.dev-match {
   background-color: color-mix(in srgb, var(--accent) 28%, transparent);
   color: var(--text-primary);
   border-radius: 2px;
+}
+
+/* Workbench look: a bold outline with a hard offset shadow. */
+.pop {
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+}
+a.pop,
+button.pop {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+a.pop:hover,
+button.pop:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  a.pop,
+  button.pop {
+    transition: none;
+  }
 }

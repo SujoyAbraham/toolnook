@@ -88,10 +88,13 @@ export function Sidebar({ hidden }: { hidden: string[] }) {
     );
   }
 
+  // The home page is its own directory, so it gets the full width.
+  if (pathname === "/") return null;
+
   return (
     <aside
       className={cn(
-        "sticky top-14 hidden h-[calc(100vh-3.5rem-2.5rem)] shrink-0 flex-col border-r border-border md:flex",
+        "sticky top-14 hidden h-[calc(100vh-3.5rem-2.5rem)] shrink-0 flex-col border-r-2 border-line md:flex",
         collapsed ? "w-[64px]" : "w-60",
       )}
     >

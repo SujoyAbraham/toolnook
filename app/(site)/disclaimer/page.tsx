@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "ToolNook is provided free of charge, as-is and with no obligation or warranty. Read how the tools work, their limits, and your responsibilities.",
 };
 
-const UPDATED = "17 June 2026";
+const UPDATED = "30 December 2026";
 
 export default function DisclaimerPage() {
   return (
@@ -92,6 +92,11 @@ export default function DisclaimerPage() {
             <strong className="text-primary">none</strong> of your input — only the public
             model list is fetched. Aside from this, no information you enter leaves your
             browser.
+          </p>
+          <p className="mt-3 text-muted">
+            To remember your settings, the site keeps your theme and sidebar choice in your
+            browser&apos;s local storage, and the pricing catalogue in session storage until
+            the tab is closed. None of these contain anything you enter into a tool.
           </p>
         </section>
 

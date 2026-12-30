@@ -3,6 +3,7 @@ import { Github, Linkedin, Lock } from "lucide-react";
 import { getHiddenTools } from "@/lib/visibility";
 import { Topbar } from "@/components/layout/Topbar";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { BackToTop } from "@/components/layout/BackToTop";
 
 // Update these with your own profile URLs.
 const GITHUB_URL = "https://github.com/SujoyAbraham";
@@ -21,8 +22,10 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
+      <BackToTop />
+
       {/* Always-visible compact footer bar, pinned to the bottom of the viewport. */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 flex h-10 items-center justify-between gap-4 border-t border-border bg-base/90 px-5 text-xs text-muted backdrop-blur">
+      <footer className="fixed inset-x-0 bottom-0 z-30 flex h-10 items-center justify-between gap-4 border-t-2 border-line bg-base/90 px-5 text-xs text-muted backdrop-blur">
         <p className="truncate">
           <span className="font-medium text-primary">ToolNook</span>
           <span className="hidden sm:inline"> · Everything runs in your browser · We never see your data</span>

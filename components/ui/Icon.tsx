@@ -1,10 +1,10 @@
 import type { LucideIcon, LucideProps } from "lucide-react";
 import {
-  AlignLeft, Binary, Bot, Box, Braces, Calculator, CaseSensitive, Clock, Code2,
-  Coins, Combine, FileArchive, FileCode2, FileDiff, FileImage, FileJson,
-  FileText, Fingerprint, GitCompare, Hash, Image, ImagePlus, KeyRound,
+  AlignLeft, Binary, Bot, Box, Braces, Calculator, CalendarClock, CaseSensitive, Clock, Code2,
+  Coins, Combine, Database, FileArchive, FileCode2, FileDiff, FileImage, FileJson,
+  FileText, Fingerprint, GitCompare, Hash, Home, Image, ImagePlus, KeyRound,
   KeySquare, Landmark, Link, Link2, Network, Palette, Percent, PiggyBank,
-  Pilcrow, Pipette, ReceiptText, Regex, Replace, Ruler, Scale, Scaling,
+  Pilcrow, Pipette, QrCode, ReceiptText, Regex, Replace, Ruler, Scale, Scaling,
   Scissors, ScrollText, Shield, ShieldAlert, ShieldCheck, Sparkles, SpellCheck,
   Star, Table, Type, Users, Wallet, Wrench,
 } from "lucide-react";
@@ -15,11 +15,11 @@ import {
  * icons actually referenced. Unknown names fall back to a neutral box.
  */
 const REGISTRY: Record<string, LucideIcon> = {
-  AlignLeft, Binary, Bot, Braces, Calculator, CaseSensitive, Clock, Code2,
-  Coins, Combine, FileArchive, FileCode2, FileDiff, FileImage, FileJson,
-  FileText, Fingerprint, GitCompare, Hash, Image, ImagePlus, KeyRound,
+  AlignLeft, Binary, Bot, Braces, Calculator, CalendarClock, CaseSensitive, Clock, Code2,
+  Coins, Combine, Database, FileArchive, FileCode2, FileDiff, FileImage, FileJson,
+  FileText, Fingerprint, GitCompare, Hash, Home, Image, ImagePlus, KeyRound,
   KeySquare, Landmark, Link, Link2, Network, Palette, Percent, PiggyBank,
-  Pilcrow, Pipette, ReceiptText, Regex, Replace, Ruler, Scale, Scaling,
+  Pilcrow, Pipette, QrCode, ReceiptText, Regex, Replace, Ruler, Scale, Scaling,
   Scissors, ScrollText, Shield, ShieldAlert, ShieldCheck, Sparkles, SpellCheck,
   Star, Table, Type, Users, Wallet, Wrench,
 };
