@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import nodemailer from "nodemailer";
+import { createChallenge, verifySolution } from "@/lib/pow";
 
 const KINDS = { bug: "Something broke", idea: "Tool idea", hello: "Just saying hi" } as const;
 
@@ -19,10 +20,24 @@ function reply(status: number, error?: string) {
   return NextResponse.json(error ? { error } : { ok: true }, { status });
 }
 
+const powSecret = () => process.env.AUTH_SECRET || process.env.GMAIL_APP_PASSWORD;
+
+/** Hand out a captcha challenge. */
+export async function GET() {
+  const secret = powSecret();
+  if (!secret) return reply(503, "not configured");
+  return NextResponse.json(createChallenge(secret), { headers: { "Cache-Control": "no-store" } });
+}
+
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   // Only accept submissions made from this site's own pages.
   const origin = req.headers.get("origin");
   if (!origin || new URL(origin).host !== req.headers.get("host")) return reply(403, "forbidden");
+
+  // A real submission is a few kilobytes at most.
+  if (Number(req.headers.get("content-length") ?? 0) > 16_000) return reply(413, "too large");
 
   let body: Record<string, unknown>;
   try {
@@ -40,6 +55,10 @@ export async function POST(req: NextRequest) {
   const kind = KINDS[body.kind as keyof typeof KINDS] ?? KINDS.hello;
   if (message.length < 3) return reply(400, "invalid");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400, "invalid");
+
+  const secret = powSecret();
+  if (!secret) return reply(503, "not configured");
+  if (!verifySolution(secret, body.challenge, body.signature, body.nonce)) return reply(400, "captcha failed");
 
   if (tooMany(req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown")) return reply(429, "slow down");
 

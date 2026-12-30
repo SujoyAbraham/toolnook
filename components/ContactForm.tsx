@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Input, Label, Textarea } from "@/components/ui/Field";
 import { cn } from "@/lib/utils";
+import { solveChallenge } from "@/lib/pow-solve";
 
 const KINDS = [
   { id: "bug", emoji: "🐛", label: "Something broke", prompt: "What did you click, and what did it do instead?" },
@@ -24,10 +25,15 @@ export function ContactForm() {
     e.preventDefault();
     setStatus("sending");
     try {
+      // Spam check: the browser solves a small puzzle before sending.
+      const check = await fetch("/api/contact");
+      if (!check.ok) throw new Error("no challenge");
+      const { challenge, signature, bits } = await check.json();
+      const nonce = await solveChallenge(challenge, bits);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, ...form }),
+        body: JSON.stringify({ kind, ...form, challenge, signature, nonce }),
       });
       if (res.ok) setForm({ message: "", name: "", email: "", website: "" });
       setStatus(res.ok ? "sent" : res.status === 429 ? "slow" : "error");
@@ -95,6 +101,7 @@ export function ContactForm() {
       >
         {status === "sending" ? "Sending…" : "Send it 🚀"}
       </button>
+      <p className="text-xs text-muted">Protected by a quick, private spam check that runs in your browser.</p>
 
       {(status === "error" || status === "slow") && (
         <p role="alert" className="text-sm text-error">

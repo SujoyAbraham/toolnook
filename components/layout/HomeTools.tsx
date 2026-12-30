@@ -92,6 +92,16 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
           </div>
         </section>
       ))}
+
+      <aside aria-label="Why ToolNook" className="pop mt-16 rounded-2xl bg-surface p-6 sm:p-8">
+        <p className="max-w-2xl text-lg leading-relaxed text-primary">
+          Hi 👋 I built this because I was tired of uploading private files to random websites.
+          So here, nothing you drop in goes anywhere.
+        </p>
+        <Link href="/contact" className="mt-3 inline-block font-semibold text-accent underline">
+          Say hello
+        </Link>
+      </aside>
     </div>
   );
 }
