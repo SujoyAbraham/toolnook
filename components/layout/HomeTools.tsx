@@ -7,6 +7,7 @@ import { useEffectiveHidden } from "@/lib/visibility-client";
 import { categoryStyle } from "@/lib/category-style";
 import { OPEN_SEARCH_EVENT } from "@/components/layout/Topbar";
 import { Icon } from "@/components/ui/Icon";
+import { CategoryBar } from "@/components/layout/CategoryBar";
 
 function ToolCard({ tool }: { tool: Tool }) {
   return (
@@ -31,8 +32,6 @@ function ToolCard({ tool }: { tool: Tool }) {
 }
 
 const grid = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
-const chip =
-  "rounded-full border-2 border-line px-4 py-2 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export function HomeTools({ hidden }: { hidden: string[] }) {
   const hiddenSet = new Set(useEffectiveHidden(hidden));
@@ -65,19 +64,15 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
         </div>
       </section>
 
-      <nav aria-label="Categories" className="mt-10 flex flex-wrap gap-2.5">
-        {popular.length > 0 && (
-          <a href="#popular" className={`${chip} bg-ink text-ink-contrast`}>Popular</a>
-        )}
-        {groups.map(({ category }) => (
-          <a key={category.id} href={`#${category.id}`} className={`${chip} bg-surface text-primary hover:bg-elevated`}>
-            {category.label}
-          </a>
-        ))}
-      </nav>
+      <CategoryBar
+        items={[
+          ...(popular.length > 0 ? [{ id: "popular", label: "Popular" }] : []),
+          ...groups.map(({ category }) => ({ id: category.id, label: category.label })),
+        ]}
+      />
 
       {popular.length > 0 && (
-        <section id="popular" className="mt-10 scroll-mt-20">
+        <section id="popular" className="mt-6 scroll-mt-32">
           <SectionHeading label="Popular" count={popular.length} />
           <div className={grid}>
             {popular.map((tool) => (
@@ -88,7 +83,7 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
       )}
 
       {groups.map(({ category, items }) => (
-        <section key={category.id} id={category.id} className="mt-14 scroll-mt-20">
+        <section key={category.id} id={category.id} className="mt-14 scroll-mt-32">
           <SectionHeading label={category.label} description={category.description} count={items.length} />
           <div className={grid}>
             {items.map((tool) => (

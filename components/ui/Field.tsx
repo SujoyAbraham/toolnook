@@ -13,7 +13,16 @@ const base =
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...props }, ref) {
-    return <input ref={ref} className={cn(base, "h-9", className)} {...props} />;
+    return (
+      <input
+        ref={ref}
+        // Keep tool input out of browser spell check services and autofill.
+        spellCheck={false}
+        autoComplete="off"
+        className={cn(base, "h-9", className)}
+        {...props}
+      />
+    );
   },
 );
 
@@ -24,6 +33,8 @@ export const Textarea = forwardRef<
   return (
     <textarea
       ref={ref}
+      spellCheck={false}
+      autoComplete="off"
       className={cn(base, "min-h-40 resize-y font-mono leading-relaxed", className)}
       {...props}
     />

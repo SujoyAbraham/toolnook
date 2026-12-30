@@ -136,6 +136,8 @@ export function Topbar({ hidden }: { hidden: string[] }) {
               <Search size={15} className="text-muted" />
               <input
                 ref={inputRef}
+                spellCheck={false}
+                autoComplete="off"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
