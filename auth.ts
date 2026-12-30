@@ -13,6 +13,10 @@ const allowedEmails = (process.env.ADMIN_ALLOWED_EMAILS ?? "")
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
 
+function isAllowedEmail(email: string | null | undefined): boolean {
+  return Boolean(email && allowedEmails.includes(email.toLowerCase()));
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   providers: [Google],
@@ -21,9 +25,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     // Reject any Google account whose email is not on the allowlist.
     signIn({ account, profile }) {
       if (account?.provider !== "google") return false;
-      const email = profile?.email?.toLowerCase();
       const verified = profile?.email_verified === true;
-      return Boolean(email && verified && allowedEmails.includes(email));
+      return verified && isAllowedEmail(profile?.email);
+    },
+    // Runs on every session read: drop sessions whose email has since been
+    // removed from the allowlist.
+    jwt({ token }) {
+      return isAllowedEmail(token.email) ? token : null;
     },
   },
 });
