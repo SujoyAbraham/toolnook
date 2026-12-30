@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import { categories, getCategory, getToolsByCategory, tools as allTools, type Tool } from "@/lib/tools-registry";
 import { useEffectiveHidden } from "@/lib/visibility-client";
 import { categoryStyle } from "@/lib/category-style";
@@ -50,11 +50,18 @@ export function HomeTools({ hidden }: { hidden: string[] }) {
             <br />
             A lot of power.
           </h1>
-          <p className="mt-5 flex flex-wrap items-center gap-2 text-base font-semibold text-primary">
-            <Lock size={18} className="text-success" aria-hidden />
-            Your data stays yours
-            <span className="font-medium text-muted">· No sign-ups · No uploads</span>
-          </p>
+          <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-base font-semibold text-primary">
+            <li className="flex items-center gap-1.5">
+              <Lock size={18} className="text-success" aria-hidden />
+              Your data stays yours
+            </li>
+            {["No sign-ups", "No uploads", "100% client-side"].map((claim) => (
+              <li key={claim} className="flex items-center gap-1.5">
+                <Check size={18} strokeWidth={3} className="text-success" aria-hidden />
+                {claim}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="flex flex-col gap-4 lg:w-[26rem]">
           <p className="text-lg leading-relaxed text-primary">
