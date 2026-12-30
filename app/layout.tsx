@@ -26,6 +26,13 @@ export const metadata: Metadata = {
   },
   description:
     "Online tools for developers, documents, AI, images, finance and everyday productivity. No sign-up required.",
+  // The image shown when a link is shared. Titles and descriptions come from each page.
+  openGraph: {
+    type: "website",
+    siteName: "ToolNook",
+    images: [{ url: "/toolnook-image.png", width: 1200, height: 630, alt: "ToolNook: A little nook. A lot of power." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/toolnook-image.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
